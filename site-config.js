@@ -44,7 +44,7 @@ var BOOKING_EMBED = "";
 
 // A free Cloudflare Web Analytics token. When set, the Cloudflare beacon
 // loads and the sample view line in the footer is hidden.
-var ANALYTICS_TOKEN = "";
+var ANALYTICS_TOKEN = "2abd932707634072b9926e387e7b8e2a";
 
 // Sample nightly rates shown only while no booking link or embed is set.
 // One round number per room type the site lists. Labeled "Sample rate".
