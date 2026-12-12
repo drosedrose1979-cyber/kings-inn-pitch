@@ -44,11 +44,11 @@
     return element;
   }
 
-  // Real photos for spaces that have one (Nov 18 pitch copy). Others keep the gray placeholder.
+  // Real photo slots (assets/photos/, 1800x1200 JPEG). Overwrite the file with the owner-cleared photo; no code change needed.
   var PHOTOS = {
-    king: { src: 'assets/borrowed/BORROWED-NOT-CLEARED-rooms-01.jpg', alt: 'Suite with a sofa seating area and a bed past a divider wall', w: 678, h: 453 },
-    pool: { src: 'assets/borrowed/BORROWED-NOT-CLEARED-amenities-01.jpg', alt: 'Indoor pool with lounge chairs along the wall', w: 680, h: 453 },
-    arrival: { src: 'assets/borrowed/BORROWED-NOT-CLEARED-hero-01.jpg', alt: 'Front of the hotel with its covered entrance and drive, daytime', w: 720, h: 551 }
+    king: { src: 'assets/photos/king-room.jpg', alt: 'King Room with the king bed and sofa bed', w: 1800, h: 1200 },
+    pool: { src: 'assets/photos/pool.jpg', alt: 'Indoor pool with lounge chairs along the wall', w: 1800, h: 1200 },
+    arrival: { src: 'assets/photos/exterior.jpg', alt: 'Front of Kings Inn & Suites with its entrance and drive', w: 1800, h: 1200 }
   };
 
   function photo(space) {
