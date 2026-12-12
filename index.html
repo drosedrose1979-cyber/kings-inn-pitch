@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="site-config.js"></script>
   <script src="script.js" defer></script>
+  <script src="builder.js" defer></script>
 </head>
 <body>
   <!-- Refined from the supplied Wren v3 document, Nov 11, 2026. -->
@@ -29,6 +30,7 @@
         <a href="#transformation">Transformation</a>
         <a href="#amenities">Amenities</a>
         <a href="#rooms">Rooms</a>
+        <a href="#build">Build Your Stay</a>
         <a href="#gallery">Gallery</a>
         <a href="#location">Location</a>
         <a href="#faq">FAQ</a>
@@ -43,6 +45,7 @@
       <a href="#transformation">Transformation</a>
       <a href="#amenities">Amenities</a>
       <a href="#rooms">Rooms</a>
+        <a href="#build">Build Your Stay</a>
       <a href="#gallery">Gallery</a>
       <a href="#location">Location</a>
       <a href="#faq">FAQ</a>
@@ -186,6 +189,51 @@
       </article>
     </section>
 
+    <section id="build" class="build" aria-labelledby="buildTitle">
+      <div class="sec-head build-head">
+        <span class="eyebrow">Concept · Not bookable</span>
+        <h2 id="buildTitle" tabindex="-1">Build Your Stay.</h2>
+        <p class="lede">Pick your room, then add the personal touches that make it yours. Your summary updates as you go.</p>
+        <p class="b-disclaimer"><strong>Concept only.</strong> Every add-on is a proposal. The hotel has not agreed to offer any of them, and no prices are set. Nothing here books, charges or sends anything.</p>
+        <a class="b-jump" href="#bSummary">View your summary · <span id="bMobileCount">King Room · 0 touches</span></a>
+      </div>
+      <form id="builder" class="builder" novalidate onsubmit="return false">
+        <div class="b-steps">
+          <fieldset class="b-step">
+            <legend><span class="b-step__n" aria-hidden="true">1</span>Choose your room</legend>
+            <div class="b-rooms" id="bRooms"></div>
+            <fieldset class="b-version">
+              <legend>Room version</legend>
+              <label class="b-check" for="bVer-std"><input type="radio" name="bVersion" id="bVer-std" value="Standard" checked>Standard</label>
+              <label class="b-check" for="bVer-acc"><input type="radio" name="bVersion" id="bVer-acc" value="Accessible">Accessible</label>
+            </fieldset>
+          </fieldset>
+          <div class="b-step">
+            <h3 class="b-step__title"><span class="b-step__n" aria-hidden="true">2</span>Add personal touches</h3>
+            <div id="bAddons"></div>
+          </div>
+          <div class="b-step">
+            <h3 class="b-step__title"><span class="b-step__n" aria-hidden="true">3</span>Anything else?</h3>
+            <label for="bNote" class="b-note-label">A note for the front desk (optional)</label>
+            <textarea id="bNote" rows="3" maxlength="500" aria-describedby="bNoteHelp"></textarea>
+            <p id="bNoteHelp" class="note">For example: arriving late, celebrating someone, or a need we didn't list. Nothing you type is saved or sent.</p>
+          </div>
+        </div>
+        <aside class="b-summary" id="bSummary" aria-labelledby="bSumTitle">
+          <h3 id="bSumTitle">Your stay</h3>
+          <p class="b-sum__room" id="bSumRoom">The King Room · Standard</p>
+          <p class="b-sum__count" id="bSumCount">0 touches</p>
+          <ul class="b-sum__list" id="bSumList"></ul>
+          <p class="b-sum__price">Prices: not set (concept).</p>
+          <button class="btn btn-dark" type="button" id="bRequest">Request this stay <span aria-hidden="true">↗</span></button>
+          <p class="b-request-note" id="bRequestNote" tabindex="-1" hidden>Concept only: no request was sent. When the hotel signs off, this button would send your room and touches to the front desk with your booking.</p>
+          <button class="btn btn-line" type="button" id="bReset">Start over</button>
+          <p class="sr-only" id="bLive" aria-live="polite"></p>
+        </aside>
+      </form>
+      <noscript><p class="note">The room builder needs JavaScript.</p></noscript>
+    </section>
+
     <section class="stay" aria-label="Longer stays">
       <div><span class="eyebrow">Longer Stays</span><h2 data-slot="stay-headline">Staying a Little Longer?</h2></div>
       <div><p data-slot="stay-copy">Some trips take more than a night. Explore a concept designed to make longer visits easier to understand, with room information and booking details presented in one convenient place.</p><p class="note">Room availability, amenities, and policies: UNCONFIRMED — [TO CONFIRM].</p><a class="btn btn-book" href="#rooms" data-slot="stay-button">Explore Room Options <span aria-hidden="true">↗</span></a></div>
@@ -250,7 +298,8 @@
   <footer>
     <div class="cols">
       <div><a class="brand" href="#main">Kings Inn<small>&amp; Suites <i aria-hidden="true"></i> Mason, Ohio</small></a><p>9365 Waterstone Blvd<br>Mason, OH 45249</p><button class="footer-call" type="button" data-call>Call · Concept only <span aria-hidden="true">↗</span></button><p class="note">Hotel phone: UNCONFIRMED — [TO CONFIRM].</p></div>
-      <nav class="footer-nav" aria-label="Footer"><a href="#rooms">Rooms</a><a href="#location">Location</a><a href="#faq">FAQ</a><a href="#contact">Concept Inquiry</a><p class="note">Hotel policies / accessibility details: UNCONFIRMED — [TO CONFIRM].</p></nav>
+      <nav class="footer-nav" aria-label="Footer"><a href="#rooms">Rooms</a>
+        <a href="#build">Build Your Stay</a><a href="#location">Location</a><a href="#faq">FAQ</a><a href="#contact">Concept Inquiry</a><p class="note">Hotel policies / accessibility details: UNCONFIRMED — [TO CONFIRM].</p></nav>
       <div class="footer-disclaimer" data-slot="footer-disclaimer"><strong>Kings Inn &amp; Suites — Independent Website Concept.</strong><p>This website is an independent concept mockup created by David Rose for design and review purposes only. It is not an official Kings Inn &amp; Suites website and is not affiliated with, endorsed by, or operated by the hotel.</p><p>All images, renderings, layouts, and proposed presentations labeled CONCEPT are illustrative and do not represent verified current hotel conditions. Property information, amenities, room descriptions, availability, policies, and booking details must be independently confirmed. No reservations can be made through this concept website.</p></div>
     </div>
     <div class="fine"><span>&copy; 2026 David Rose. Concept presentation only.</span><span id="viewCounter"></span><span>Private design review</span></div>
